@@ -73,7 +73,39 @@ h1 { font-size: clamp(44px, 9vw, 112px); line-height: .95; font-weight: 800; max
 }
 .s-kart img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .s-eski { left: 0; width: 24%; z-index: 2; }
-.s-eski img { filter: saturate(.4); }
+.s-eski img { filter: saturate(.2); }
+
+/* Sağdaki fotoğraf ve deneyim rozeti */
+.giris-ust { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; }
+.ben { position: relative; margin: 0 2% 0 0; width: clamp(200px, 24vw, 300px); }
+.ben-zemin {
+  position: absolute; inset: -10% -12% -6% -8%; z-index: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(47,84,235,.35), transparent 60%), radial-gradient(circle at 75% 70%, rgba(255,91,46,.35), transparent 60%);
+  filter: blur(18px); border-radius: 50%;
+}
+.ben-cerceve {
+  position: relative; z-index: 1; display: block; aspect-ratio: 1; padding: 6px; transform: rotate(4deg);
+  border-radius: 38% 62% 55% 45% / 45% 40% 60% 55%;
+  background: linear-gradient(135deg, var(--v1), var(--v2));
+  box-shadow: 0 24px 60px rgba(20,22,26,.18);
+}
+.ben-cerceve img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; transform: rotate(-4deg) scale(1.04); }
+.ben-rozet {
+  position: absolute; z-index: 2; left: -14%; bottom: -6%; transform: rotate(-4deg);
+  display: flex; flex-direction: column; gap: 2px; padding: 12px 18px; border-radius: 18px;
+  background: #fff; border: 1px solid var(--cizgi); box-shadow: 0 14px 34px rgba(20,22,26,.14);
+}
+.ben-rozet strong { font: 800 34px/1 var(--baslik); background: linear-gradient(90deg, var(--v1), var(--v2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ben-rozet span { font-weight: 600; font-size: 14px; line-height: 1.25; max-width: 150px; }
+@media (max-width: 700px) {
+  .giris-ust { grid-template-columns: 1fr; gap: 22px; }
+  .ben { width: auto; margin: 0; display: flex; align-items: center; gap: 14px; }
+  .ben-zemin { inset: -20% auto -20% -6%; width: 120px; }
+  .ben-cerceve { width: 92px; flex: 0 0 auto; padding: 4px; }
+  .ben-rozet { position: relative; left: auto; bottom: auto; padding: 10px 14px; border-radius: 14px; }
+  .ben-rozet strong { font-size: 26px; }
+  .ben-rozet span { font-size: 13px; max-width: 140px; }
+}
 .s-yeni { right: 1%; width: 38%; }
 .s-rozet { position: absolute; top: 8px; font: 700 11px/1 var(--metin); padding: 6px 9px; border-radius: 99px; color: #fff; }
 .s-eski .s-rozet { left: 8px; background: rgba(20,22,26,.78); }

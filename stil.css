@@ -69,11 +69,11 @@ h1 { font-size: clamp(44px, 9vw, 112px); line-height: .95; font-weight: 800; max
 }
 .s-kart {
   position: absolute; top: 50%; width: 30%; margin: 0; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden;
-  background: #fff; box-shadow: 0 18px 50px rgba(20,22,26,.16); opacity: 0; translate: 0 -50%;
+  background: #fff; box-shadow: 0 18px 50px rgba(20,22,26,.16); opacity: 0; translate: 0 -50%; overflow: visible;
 }
-.s-kart img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.s-kart .s-gorsel { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: inherit; }
 .s-eski { left: 0; width: 24%; z-index: 2; }
-.s-eski img { filter: saturate(.2); }
+.s-eski .s-gorsel { filter: saturate(.2); }
 
 /* Sağdaki fotoğraf ve deneyim rozeti */
 .giris-ust { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; }
@@ -318,3 +318,28 @@ h1 { font-size: clamp(44px, 9vw, 112px); line-height: .95; font-weight: 800; max
 .yukari.gorunur { opacity: 1; transform: none; pointer-events: auto; }
 .yukari:hover { background: linear-gradient(135deg, var(--v1), var(--v2)); }
 @media (max-width: 560px) { .yukari { right: 14px; bottom: 14px; width: 46px; height: 46px; } }
+
+/* Logolar: sahnede kartın altında, listede başlığın üstünde */
+.s-logo {
+  position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); display: grid; place-items: center;
+  height: 44px; padding: 8px 16px; border-radius: 99px; background: #fff; border: 1px solid var(--cizgi);
+  box-shadow: 0 10px 26px rgba(20,22,26,.14); white-space: nowrap;
+}
+.s-logo img { height: 100%; width: auto; max-width: 180px; object-fit: contain; }
+.kart-logo { display: flex; align-items: center; height: 34px; }
+.kart-logo img { height: 100%; width: auto; max-width: 190px; object-fit: contain; object-position: left center; }
+@media (max-width: 700px) {
+  .s-logo { height: 32px; padding: 6px 11px; }
+  .s-logo img { max-width: 120px; }
+  .kart-logo { height: 30px; }
+}
+
+/* Menüde WhatsApp düğmesi */
+.hap-baglantilar a.wa { display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #fff; }
+.hap-baglantilar a.wa:hover { background: #1ebe5b; }
+.hap-baglantilar a.wa svg { width: 17px; height: 17px; flex: 0 0 auto; }
+@media (max-width: 560px) {
+  .hap-baglantilar a.wa { padding: 8px 10px; gap: 5px; }
+  .hap-baglantilar a.wa svg { width: 15px; height: 15px; }
+}
+@media (max-width: 430px) { .hap-baglantilar a[href="#calismalar"] { display: none; } }

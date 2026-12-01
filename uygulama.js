@@ -7,7 +7,7 @@
   // Üst sahne: iki görsel yüklenince (en çok 2,5 sn beklenir) giriş animasyonu bir kez oynar
   var sahne = document.getElementById('sahne');
   if (sahne) {
-    var bekleyen = sahne.querySelectorAll('.s-kart img'), kalan = bekleyen.length, basladi = false;
+    var bekleyen = sahne.querySelectorAll('.s-kart .s-gorsel'), kalan = bekleyen.length, basladi = false;
     var basla = function () { if (!basladi) { basladi = true; sahne.classList.add('oyna'); } };
     bekleyen.forEach(function (im) {
       if (im.complete) { if (--kalan === 0) basla(); }
@@ -21,9 +21,9 @@
   var sahneListe = (window.SAHNE || []).map(function (s) { return liste.find(function (c) { return c.slug === s; }); }).filter(Boolean);
   if (!sahneListe.length) sahneListe = liste;
   if (sahne && !azHareket && sahneListe.length > 1) {
-    var eskiImg = sahne.querySelector('.s-eski img'), yeniImg = sahne.querySelector('.s-yeni img');
+    var eskiImg = sahne.querySelector('.s-eski .s-gorsel'), yeniImg = sahne.querySelector('.s-yeni .s-gorsel'), logolar = sahne.querySelectorAll('.s-logo img');
     var sira = Math.max(0, sahneListe.findIndex(function (c) { return yeniImg.getAttribute('src').indexOf('/' + c.slug + '-') > -1; }));
-    var hazirla = function (c) { [new Image(), new Image()].forEach(function (im, i) { im.src = 'img/' + c.slug + (i ? '-yeni' : '-eski') + '.webp'; }); };
+    var hazirla = function (c) { [new Image(), new Image()].forEach(function (im, i) { im.src = 'img/' + c.slug + (i ? '-yeni' : '-eski') + '.webp'; }); new Image().src = 'img/logo/' + c.slug + '.webp'; };
     var TUR = 7500;
     var sonraki = function () {
       if (document.hidden) { setTimeout(sonraki, 1000); return; }
@@ -33,6 +33,7 @@
         var c = sahneListe[sira];
         eskiImg.src = 'img/' + c.slug + '-eski.webp';
         yeniImg.src = 'img/' + c.slug + '-yeni.webp';
+        logolar.forEach(function (l) { l.src = 'img/logo/' + c.slug + '.webp'; });
         hazirla(sahneListe[(sira + 1) % sahneListe.length]);
         sahne.classList.remove('oyna', 'cik');
         void sahne.offsetWidth; // animasyonu baştan başlat
@@ -89,7 +90,7 @@
     dugmeler.appendChild(tel);
     var kart = el('article', { class: 'kart', 'data-kat': c.kat }, [
       karsi,
-      el('div', { class: 'kart-alt' }, [el('h3', { text: baslik }), el('p', { class: 'kart-bilgi', text: bilgi(c) }), dugmeler]),
+      el('div', { class: 'kart-alt' }, [el('div', { class: 'kart-logo' }, [el('img', { src: 'img/logo/' + c.slug + '.webp', alt: c.ad + ' logosu', height: 96, loading: 'lazy', decoding: 'async' })]), el('h3', { text: baslik }), el('p', { class: 'kart-bilgi', text: bilgi(c) }), dugmeler]),
     ]);
     izgara.appendChild(kart);
   });

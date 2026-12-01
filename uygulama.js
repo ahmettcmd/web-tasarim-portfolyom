@@ -3,6 +3,18 @@
   var liste = window.CALISMALAR.filter(function (c) { return !c.gizle; });
   var izgara = document.getElementById('izgara');
   var suzgec = document.getElementById('suzgec');
+
+  // Üst sahne: iki görsel yüklenince (en çok 2,5 sn beklenir) giriş animasyonu bir kez oynar
+  var sahne = document.getElementById('sahne');
+  if (sahne) {
+    var bekleyen = sahne.querySelectorAll('.s-kart img'), kalan = bekleyen.length, basladi = false;
+    var basla = function () { if (!basladi) { basladi = true; sahne.classList.add('oyna'); } };
+    bekleyen.forEach(function (im) {
+      if (im.complete) { if (--kalan === 0) basla(); }
+      else im.addEventListener('load', function () { if (--kalan === 0) basla(); }), im.addEventListener('error', basla);
+    });
+    setTimeout(basla, 2500);
+  }
   var azHareket = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var gozcu = 'IntersectionObserver' in window ? new IntersectionObserver(function (girdiler) {
     girdiler.forEach(function (g) { if (g.isIntersecting) g.target._oynat(); });

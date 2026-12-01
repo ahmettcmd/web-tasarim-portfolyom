@@ -50,6 +50,70 @@ h1 { font-size: clamp(44px, 9vw, 112px); line-height: .95; font-weight: 800; max
 .ipucu { display: inline-flex; align-items: center; gap: 10px; color: var(--soluk); font-weight: 600; font-size: 15px; }
 .ipucu-cizgi { width: 46px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--v2) 50%, var(--v1) 50%); }
 
+/* Üst sahne: eski site soldan bilgisayara girer, yeni site sağdan parıltıyla çıkar */
+.gecisli { background: linear-gradient(90deg, var(--v1), var(--v2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sahne {
+  position: relative; margin: 34px 0 6px; aspect-ratio: 100 / 38;
+  /* kartların bilgisayara göre kayma miktarları (kart boyutuna göre) */
+  --ex: 147%; --ey: 37%; --yx: -86%; --yy: 23%;
+}
+.s-video { position: absolute; left: 22%; width: 36%; top: 0; aspect-ratio: 1; }
+.s-video video {
+  width: 100%; height: 100%; display: block; object-fit: cover; mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%); mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+}
+.s-isik {
+  position: absolute; left: 70%; top: 66%; width: 70%; aspect-ratio: 1; transform: translate(-50%, -50%) scale(.3);
+  border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,140,90,.55) 40%, rgba(47,84,235,.25) 70%, transparent);
+}
+.s-kart {
+  position: absolute; top: 50%; width: 30%; margin: 0; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden;
+  background: #fff; box-shadow: 0 18px 50px rgba(20,22,26,.16); opacity: 0; translate: 0 -50%;
+}
+.s-kart img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.s-eski { left: 0; width: 24%; z-index: 2; }
+.s-eski img { filter: saturate(.4); }
+.s-yeni { right: 1%; width: 38%; }
+.s-rozet { position: absolute; top: 8px; font: 700 11px/1 var(--metin); padding: 6px 9px; border-radius: 99px; color: #fff; }
+.s-eski .s-rozet { left: 8px; background: rgba(20,22,26,.78); }
+.s-yeni .s-rozet { right: 8px; background: var(--v2); }
+
+.sahne.oyna .s-eski { animation: eskiGir 2.6s cubic-bezier(.6,.05,.3,1) .2s both; }
+.sahne.oyna .s-isik { animation: isikPatla 1.1s ease-out 2.45s both; }
+.sahne.oyna .s-yeni { animation: yeniCik 1.3s cubic-bezier(.2,.8,.2,1) 2.7s both, parilti 2.6s ease-in-out 4s infinite alternate; }
+@keyframes eskiGir {
+  0% { opacity: 0; transform: translateX(-120%) rotate(-8deg); }
+  30% { opacity: 1; transform: translateX(0) rotate(-3deg); }
+  58% { opacity: 1; transform: translateX(0) rotate(-3deg); }
+  100% { opacity: 0; transform: translate(var(--ex), var(--ey)) rotate(0) scale(.1); }
+}
+@keyframes isikPatla {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+  35% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
+}
+@keyframes yeniCik {
+  0% { opacity: 0; transform: translate(var(--yx), var(--yy)) scale(.1); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(3deg) scale(1); box-shadow: 0 0 0 1px rgba(255,91,46,.35), 0 20px 60px rgba(255,91,46,.35), 0 0 70px rgba(47,84,235,.3); }
+}
+@keyframes parilti {
+  from { box-shadow: 0 0 0 1px rgba(255,91,46,.35), 0 20px 60px rgba(255,91,46,.35), 0 0 70px rgba(47,84,235,.3); }
+  to { box-shadow: 0 0 0 1px rgba(47,84,235,.35), 0 20px 70px rgba(47,84,235,.35), 0 0 90px rgba(255,91,46,.3); }
+}
+.sahne.oyna .s-yeni { opacity: 1; transform: rotate(3deg); }
+@media (prefers-reduced-motion: reduce) {
+  .sahne .s-eski { display: none; }
+  .sahne .s-yeni { opacity: 1; transform: rotate(3deg); animation: none !important; box-shadow: 0 20px 60px rgba(255,91,46,.3); }
+}
+@media (max-width: 700px) {
+  .sahne { aspect-ratio: 100 / 106; --ex: 80%; --ey: -124%; --yx: 17%; --yy: -94%; margin-top: 22px; }
+  .s-video { left: 20%; width: 60%; }
+  .s-kart { top: 62%; width: 46%; translate: none; border-radius: 10px; }
+  .s-eski { left: 2%; width: 46%; }
+  .s-yeni { right: auto; left: 15%; top: 60%; width: 70%; }
+}
+
 /* Süzgeç */
 .calismalar { max-width: 1180px; margin: 0 auto; padding: 24px 24px 40px; }
 .suzgec { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }

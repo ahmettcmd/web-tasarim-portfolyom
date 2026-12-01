@@ -85,7 +85,7 @@
     function dur() { if (anim) cancelAnimationFrame(anim); anim = null; }
     kutu._oynat = function () {
       if (anim || dokundu || azHareket) return;
-      var nokta = [50, 15, 85, 50], sure = 2800, bas = performance.now();
+      var nokta = [50, 15, 85, 35], sure = 2800, bas = performance.now();
       function kare(t) {
         var x = Math.min(1, (t - bas) / sure), s = x * 3, i = Math.min(2, Math.floor(s)), f = s - i;
         f = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;

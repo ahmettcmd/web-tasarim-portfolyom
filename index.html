@@ -13,14 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=6">
+<link rel="stylesheet" href="stil.css?v=8">
 </head>
 <body>
 <a class="atla" href="#calismalar">İçeriğe geç</a>
 
 <header class="ust">
   <nav class="hap" aria-label="Ana menü">
-    <a class="marka" href="#ust">Ahmet Yasin Azizoğlu</a>
+    <a class="marka" href="#cv" id="cvAc" aria-haspopup="dialog"><img src="img/ahmet.webp" alt="" width="28" height="28">Ahmet Yasin Azizoğlu</a>
     <span class="hap-baglantilar">
       <a href="#calismalar">Çalışmalar</a>
       <a href="#hakkinda">Yaklaşım</a>
@@ -88,6 +88,77 @@
   <p>© <span id="yil">2026</span> Ahmet Yasin Azizoğlu</p>
 </footer>
 
+<dialog id="cv" class="cv-pencere" aria-labelledby="cvBaslik">
+  <article class="cv">
+    <button class="cv-kapat" type="button" aria-label="Kapat">×</button>
+    <header class="cv-ust">
+      <img src="img/ahmet.webp" alt="" width="96" height="96">
+      <div>
+        <h2 id="cvBaslik">Ahmet Yasin Azizoğlu</h2>
+        <p class="cv-unvan">Kıdemli Web Geliştirici &amp; UI/UX Tasarımcısı</p>
+        <ul class="cv-iletisim">
+          <li>Yıldırım, Bursa</li>
+          <li><a href="tel:+905409211504">+90 540 921 15 04</a></li>
+          <li><a href="mailto:ahmett.cmd@gmail.com">ahmett.cmd@gmail.com</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <section>
+      <h3>Profesyonel özet</h3>
+      <p>Web tasarım, ön yüz (frontend) ve arka yüz (backend) geliştirme alanlarında 13 yıllık kapsamlı deneyime sahip Yazılım Mühendisi. Erken yaşlarda başlayan kodlama tutkusunu akademik disiplin ve kurumsal proje tecrübesiyle birleştirerek; kullanıcı odaklı, yüksek performanslı ve ölçeklenebilir dijital çözümler üretmektedir. Modern web teknolojileri, özel yazılım mimarileri ve SEO uyumlu arayüz tasarımları konusunda uçtan uca proje yönetim tecrübesine sahiptir.</p>
+    </section>
+
+    <section>
+      <h3>İş deneyimi</h3>
+      <div class="cv-is">
+        <div class="cv-is-ust"><strong>Kurucu &amp; Kıdemli Full-Stack Web Geliştirici</strong><span>2019 – Günümüz</span></div>
+        <p class="cv-yer">Vadi Ajans &amp; Bağımsız Danışmanlık · Bursa</p>
+        <ul>
+          <li>Kurumsal firmalar, e-ticaret girişimleri ve hizmet sektörü markaları için özel web yazılımları, yönetim panelleri ve yüksek dönüşümlü arayüzler tasarlayıp geliştirdi.</li>
+          <li>Sunucu optimizasyonu, Cloudflare güvenlik yapılandırmaları ve veritabanı mimarisi kurulumlarıyla web projelerinin yüklenme hızlarında %60'a varan artış sağladı.</li>
+          <li>Müşteri ihtiyaçlarına yönelik API entegrasyonları, özel veri analiz araçları ve içerik yönetim sistemleri (CMS) inşa etti.</li>
+        </ul>
+      </div>
+      <div class="cv-is">
+        <div class="cv-is-ust"><strong>Web Geliştirici &amp; Arayüz Tasarımcısı (Freelance &amp; Proje Bazlı)</strong><span>2013 – 2019</span></div>
+        <p class="cv-yer">Çeşitli Dijital Ajanslar ve Medya Kuruluşları · İstanbul &amp; Bursa</p>
+        <ul>
+          <li>Üniversite eğitimi öncesinde ve süresince; haber portalları, kurumsal tanıtım siteleri ve özel web uygulamaları için HTML5, CSS3, JavaScript ve PHP tabanlı projeler geliştirdi.</li>
+          <li>Mobil uyumlu (responsive) tasarım standartlarını uygulayarak farklı ekran boyutlarında kusursuz kullanıcı deneyimi (UX) sunan arayüzler kodladı.</li>
+          <li>Dijital medya platformlarının teknik altyapı kurulumlarını, trafik optimizasyonlarını ve SEO düzenlemelerini yürüttü.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h3>Eğitim</h3>
+      <div class="cv-is-ust"><strong>Lisans – Yazılım Mühendisliği</strong><span>Mezuniyet: 2019</span></div>
+      <p class="cv-yer">İstanbul Aydın Üniversitesi · İstanbul</p>
+    </section>
+
+    <section>
+      <h3>Teknik yetkinlikler</h3>
+      <dl class="cv-yetkin">
+        <dt>Ön yüz</dt><dd>HTML5, CSS3, JavaScript (ES6+), React.js, Tailwind CSS, Bootstrap, UI/UX Tasarım İlkeleri</dd>
+        <dt>Arka yüz ve veritabanı</dt><dd>PHP, Node.js, Python, SQL (MySQL, PostgreSQL), RESTful API Geliştirme</dd>
+        <dt>CMS ve e-ticaret</dt><dd>WordPress (Özel Tema &amp; Eklenti Geliştirme), Özel Yönetim Panelleri</dd>
+        <dt>Sunucu ve altyapı</dt><dd>Linux Sunucu Yönetimi, cPanel/WHM, Cloudflare DNS &amp; Güvenlik, Git &amp; GitHub, Teknik SEO</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h3>Ek bilgiler</h3>
+      <dl class="cv-yetkin">
+        <dt>Yabancı dil</dt><dd>Farsça (C2 - İleri Seviye), İngilizce (Mesleki Teknik Yeterlilik)</dd>
+        <dt>Doğum tarihi</dt><dd>1999</dd>
+        <dt>Sürücü belgesi</dt><dd>B Sınıfı</dd>
+        <dt>Askerlik durumu</dt><dd>Tecilli (2030)</dd>
+      </dl>
+    </section>
+  </article>
+</dialog>
+
 <dialog id="telefon" class="telefon-pencere" aria-label="Telefon görünümü">
   <div class="telefon-ic">
     <button class="kapat" type="button" aria-label="Kapat">×</button>
@@ -97,6 +168,6 @@
 </dialog>
 
 <script src="veri.js?v=2"></script>
-<script src="uygulama.js?v=5"></script>
+<script src="uygulama.js?v=6"></script>
 </body>
 </html>

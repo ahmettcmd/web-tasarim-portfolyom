@@ -164,3 +164,15 @@
   pencere.querySelector('.kapat').addEventListener('click', function () { pencere.close(); });
   pencere.addEventListener('click', function (e) { if (e.target === pencere) pencere.close(); });
 })();
+
+// CV penceresi: menüdeki ada basınca açılır
+(function () {
+  var cv = document.getElementById('cv'), ac = document.getElementById('cvAc');
+  if (!cv || !ac) return;
+  function aç() { if (cv.showModal) cv.showModal(); else cv.setAttribute('open', ''); cv.querySelector('.cv').scrollTop = 0; }
+  ac.addEventListener('click', function (e) { e.preventDefault(); aç(); });
+  cv.querySelector('.cv-kapat').addEventListener('click', function () { cv.close(); });
+  cv.addEventListener('click', function (e) { if (e.target === cv) cv.close(); });
+  cv.addEventListener('close', function () { if (location.hash === '#cv') history.replaceState(null, '', location.pathname + location.search); });
+  if (location.hash === '#cv') aç();
+})();

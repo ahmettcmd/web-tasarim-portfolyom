@@ -366,3 +366,41 @@ h1 { font-size: clamp(44px, 9vw, 112px); line-height: .95; font-weight: 800; max
   .s-logo { padding: 5px 11px; --alan: 1100; --enfazla: 20; }
   .kart-logo { min-height: 40px; --alan: 3800; --enfazla: 40; }
 }
+
+/* Telefon: menü sığsın, fotoğraf + rozet sağ üstte */
+@media (max-width: 560px) {
+  .hap-baglantilar a[href="#calismalar"] { display: none; }
+  .hap { max-width: calc(100vw - 24px); }
+  .marka { white-space: nowrap; min-width: 0; }
+}
+@media (max-width: 700px) {
+  .giris-ust { display: block; position: relative; }
+  .ben { position: absolute; right: 0; top: 0; display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 0; width: auto; margin: 0; }
+  .ben-zemin { inset: -14px -10px auto auto; width: 110px; height: 100px; }
+  .ben-cerceve { width: 80px; padding: 3px; }
+  .ben-rozet { position: relative; left: auto; bottom: -4px; margin-right: -12px; padding: 7px 10px; border-radius: 12px; transform: rotate(-4deg); }
+  .ben-rozet strong { font-size: 18px; }
+  .ben-rozet span { font-size: 10.5px; max-width: 92px; }
+}
+@media (max-width: 370px) {
+  .ben-cerceve { width: 64px; }
+  .ben-rozet span { max-width: 80px; font-size: 10px; }
+  .ben-rozet strong { font-size: 16px; }
+}
+
+/* Telefon üst satırı: solda etiket, sağda fotoğraf + rozet, altta başlık */
+@media (max-width: 700px) {
+  .giris-ust { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "etiket ben" "baslik baslik"; align-items: center; column-gap: 10px; row-gap: 14px; }
+  .giris-ust > div { display: contents; }
+  .giris-ust .ust-etiket { grid-area: etiket; margin: 0; line-height: 1.3; }
+  .giris-ust h1 { grid-area: baslik; }
+  .ben { grid-area: ben; position: relative; right: auto; top: auto; }
+  .ben-rozet { bottom: -2px; }
+}
+@media (max-width: 370px) {
+  .marka { font-size: 11px; gap: 5px; }
+  .marka img { width: 22px; height: 22px; }
+  .hap-baglantilar a.wa { font-size: 12px; padding: 7px 9px; }
+  .hap { padding-left: 12px; }
+}
+@media (max-width: 370px) { .wa-ek { display: none; } }

@@ -51,7 +51,7 @@
   document.getElementById('yil').textContent = new Date().getFullYear();
 
   function ad(c) { return A.adlarGorunsun ? c.ad : c.anonim; }
-  function bilgi(c) { return (A.adlarGorunsun ? c.sektor + ' · ' : '') + c.sehir; }
+  function bilgi(c) { return A.adlarGorunsun ? c.sektor : ''; }
   function el(etiket, ozellik, cocuk) {
     var e = document.createElement(etiket);
     for (var k in ozellik || {}) {

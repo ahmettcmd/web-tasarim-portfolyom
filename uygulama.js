@@ -192,3 +192,18 @@
     window.scrollTo({ top: 0, behavior: az ? 'auto' : 'smooth' });
   });
 })();
+
+// Logo boyutlama: geniş ve kare logolar aynı görsel ağırlıkta görünsün (alan sabit, yükseklik sınırlı)
+function logoBoyutla(img) {
+  if (!img.naturalWidth) return;
+  var cs = getComputedStyle(img.parentElement);
+  var alan = parseFloat(cs.getPropertyValue('--alan')) || 2400, enfazla = parseFloat(cs.getPropertyValue('--enfazla')) || 30;
+  var oran = img.naturalWidth / img.naturalHeight;
+  img.style.height = Math.min(enfazla, Math.sqrt(alan / oran)).toFixed(1) + 'px';
+}
+(function () {
+  function hepsi() { document.querySelectorAll('.s-logo img, .kart-logo img').forEach(logoBoyutla); }
+  document.addEventListener('load', function (e) { if (e.target.matches && e.target.matches('.s-logo img, .kart-logo img')) logoBoyutla(e.target); }, true);
+  hepsi();
+  var z; window.addEventListener('resize', function () { clearTimeout(z); z = setTimeout(hepsi, 150); });
+})();

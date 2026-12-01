@@ -357,3 +357,12 @@ h1 { font-size: clamp(44px, 9vw, 112px); line-height: .95; font-weight: 800; max
 .s-logo img { height: 24px; width: auto; max-width: 120px; }
 .kart-logo img { height: 34px; width: auto; }
 @media (max-width: 700px) { .s-logo img { height: 15px; max-width: 86px; } .kart-logo img { height: 30px; } }
+
+/* Logolar görsel ağırlığa göre boyutlanır (uygulama.js: logoBoyutla). --alan: hedef alan (px²), --enfazla: en fazla yükseklik */
+.s-logo { padding: 6px 15px; --alan: 2400; --enfazla: 30; }
+.kart-logo { height: auto; min-height: 44px; --alan: 4600; --enfazla: 44; }
+.s-logo img, .kart-logo img { height: 24px; max-width: none; width: auto; }
+@media (max-width: 700px) {
+  .s-logo { padding: 5px 11px; --alan: 1100; --enfazla: 20; }
+  .kart-logo { min-height: 40px; --alan: 3800; --enfazla: 40; }
+}

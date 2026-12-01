@@ -346,3 +346,8 @@ h1 { font-size: clamp(44px, 9vw, 112px); line-height: .95; font-weight: 800; max
 
 .kart-bilgi:empty { display: none; }
 @media (max-width: 560px) { .hap-baglantilar { gap: 6px; } }
+
+/* Sahne logosu daha küçük */
+.s-logo { height: 30px; padding: 5px 12px; }
+.s-logo img { max-width: 120px; }
+@media (max-width: 700px) { .s-logo { height: 24px; padding: 4px 9px; } .s-logo img { max-width: 86px; } }

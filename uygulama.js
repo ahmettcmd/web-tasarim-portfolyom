@@ -3,6 +3,10 @@
   var liste = window.CALISMALAR.filter(function (c) { return !c.gizle; });
   var izgara = document.getElementById('izgara');
   var suzgec = document.getElementById('suzgec');
+  var azHareket = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gozcu = 'IntersectionObserver' in window ? new IntersectionObserver(function (girdiler) {
+    girdiler.forEach(function (g) { if (g.isIntersecting) g.target._oynat(); });
+  }, { threshold: 0.6 }) : null;
   document.getElementById('toplam').textContent = liste.length;
   document.getElementById('yil').textContent = new Date().getFullYear();
 
@@ -76,10 +80,27 @@
       tutamak.setAttribute('aria-valuetext', 'Yüzde ' + Math.round(p) + ' önceki site');
     }
     function konum(e) { var r = kutu.getBoundingClientRect(); ayarla((e.clientX - r.left) / r.width * 100); }
+    // Otomatik ileri-geri kayma: kart ekrana girince bir tur oynar; kullanıcı dokununca bir daha oynamaz
+    var anim = null, dokundu = false;
+    function dur() { if (anim) cancelAnimationFrame(anim); anim = null; }
+    kutu._oynat = function () {
+      if (anim || dokundu || azHareket) return;
+      var nokta = [50, 15, 85, 50], sure = 2800, bas = performance.now();
+      function kare(t) {
+        var x = Math.min(1, (t - bas) / sure), s = x * 3, i = Math.min(2, Math.floor(s)), f = s - i;
+        f = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+        ayarla(nokta[i] + (nokta[i + 1] - nokta[i]) * f);
+        anim = x < 1 ? requestAnimationFrame(kare) : null;
+      }
+      anim = requestAnimationFrame(kare);
+    };
+    gozcu && gozcu.observe(kutu);
     kutu.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dokundu = true; dur();
       surukle = true; kutu.setPointerCapture(e.pointerId); konum(e);
     });
+    tutamak.addEventListener('focus', function () { dokundu = true; dur(); });
     kutu.addEventListener('pointermove', function (e) { if (surukle) konum(e); });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (o) { kutu.addEventListener(o, function () { surukle = false; }); });
     tutamak.addEventListener('keydown', function (e) {

@@ -176,3 +176,16 @@
   cv.addEventListener('close', function () { if (location.hash === '#cv') history.replaceState(null, '', location.pathname + location.search); });
   if (location.hash === '#cv') aç();
 })();
+
+// En üste çık düğmesi: bir ekran aşağı inince görünür
+(function () {
+  var b = document.getElementById('yukari');
+  if (!b) return;
+  var guncelle = function () { b.classList.toggle('gorunur', window.scrollY > window.innerHeight * 0.8); };
+  window.addEventListener('scroll', guncelle, { passive: true });
+  guncelle();
+  b.addEventListener('click', function () {
+    var az = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: az ? 'auto' : 'smooth' });
+  });
+})();

@@ -306,3 +306,15 @@ h1 { font-size: clamp(44px, 9vw, 112px); line-height: .95; font-weight: 800; max
 .cv .cv-unvan { color: transparent; }
 .cv-kapat { position: absolute; float: none; top: 16px; right: 16px; margin: 0; z-index: 2; }
 .cv-ust { padding-right: 44px; }
+
+/* En üste çık */
+.yukari {
+  position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; color: #fff; background: var(--murekkep);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 12px 30px rgba(20,22,26,.25);
+  opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .25s, transform .25s, background .2s;
+}
+.yukari svg { width: 22px; height: 22px; }
+.yukari.gorunur { opacity: 1; transform: none; pointer-events: auto; }
+.yukari:hover { background: linear-gradient(135deg, var(--v1), var(--v2)); }
+@media (max-width: 560px) { .yukari { right: 14px; bottom: 14px; width: 46px; height: 46px; } }

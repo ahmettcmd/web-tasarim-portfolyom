@@ -16,6 +16,31 @@
     setTimeout(basla, 2500);
   }
   var azHareket = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Döngü: her turda sıradaki firmanın eski sitesi girer, yenisi çıkar
+  if (sahne && !azHareket && liste.length > 1) {
+    var eskiImg = sahne.querySelector('.s-eski img'), yeniImg = sahne.querySelector('.s-yeni img');
+    var sira = Math.max(0, liste.findIndex(function (c) { return yeniImg.getAttribute('src').indexOf('/' + c.slug + '-') > -1; }));
+    var hazirla = function (c) { [new Image(), new Image()].forEach(function (im, i) { im.src = 'img/' + c.slug + (i ? '-yeni' : '-eski') + '.webp'; }); };
+    var TUR = 7500;
+    var sonraki = function () {
+      if (document.hidden) { setTimeout(sonraki, 1000); return; }
+      sahne.classList.add('cik');
+      setTimeout(function () {
+        sira = (sira + 1) % liste.length;
+        var c = liste[sira];
+        eskiImg.src = 'img/' + c.slug + '-eski.webp';
+        yeniImg.src = 'img/' + c.slug + '-yeni.webp';
+        hazirla(liste[(sira + 1) % liste.length]);
+        sahne.classList.remove('oyna', 'cik');
+        void sahne.offsetWidth; // animasyonu baştan başlat
+        sahne.classList.add('oyna');
+        setTimeout(sonraki, TUR);
+      }, 500);
+    };
+    hazirla(liste[(sira + 1) % liste.length]);
+    setTimeout(sonraki, TUR + 1000);
+  }
   var gozcu = 'IntersectionObserver' in window ? new IntersectionObserver(function (girdiler) {
     girdiler.forEach(function (g) { if (g.isIntersecting) g.target._oynat(); });
   }, { threshold: 0.6 }) : null;

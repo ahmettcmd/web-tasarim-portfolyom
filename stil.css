@@ -102,6 +102,11 @@ h1 { font-size: clamp(44px, 9vw, 112px); line-height: .95; font-weight: 800; max
   to { box-shadow: 0 0 0 1px rgba(47,84,235,.35), 0 20px 70px rgba(47,84,235,.35), 0 0 90px rgba(255,91,46,.3); }
 }
 .sahne.oyna .s-yeni { opacity: 1; transform: rotate(3deg); }
+.sahne.oyna.cik .s-yeni { animation: yeniGit .5s ease-in forwards; }
+@keyframes yeniGit {
+  from { opacity: 1; transform: rotate(3deg); }
+  to { opacity: 0; transform: translateX(18%) rotate(6deg) scale(.92); }
+}
 @media (prefers-reduced-motion: reduce) {
   .sahne .s-eski { display: none; }
   .sahne .s-yeni { opacity: 1; transform: rotate(3deg); animation: none !important; box-shadow: 0 20px 60px rgba(255,91,46,.3); }
